@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marufzoda AI - Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .nav-link {
+            color: #ffcc00;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 1px solid #ffcc00;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background: #ffcc00;
+            color: #000;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #00d2ff;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .card-desc {
+            font-size: 1rem;
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MARUFZODA AI DASHBOARD</h1>
+            <p>Kelajak texnologiyalari va ma'lumotlar markazi</p>
+            <div class="nav-links">
+                <a href="/products/" class="nav-link">Dashboard</a>
+                <a href="/categories/" class="nav-link">Wikipedia Qidiruv</a>
+            </div>
+        </header>
+        
+        <div class="dashboard-grid">
+            {% if ai_infos %}
+                {% for info in ai_infos %}
+                <div class="info-card">
+                    <div class="icon"><i class="bi {{ info.icon }}"></i></div>
+                    <h3 class="card-title">{{ info.title }}</h3>
+                    <p class="card-desc">{{ info.description }}</p>
+                </div>
+                {% endfor %}
+            {% else %}
+                <!-- Default cards if no data in database -->
+                <div class="info-card">
+                    <div class="icon"><i class="bi bi-cpu"></i></div>
+                    <h3 class="card-title">AI Tizimi</h3>
+                    <p class="card-desc">Marufzoda AI - eng so'nggi sun'iy intellekt texnologiyalari asosida ishlovchi aqlli yordamchi.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon"><i class="bi bi-search"></i></div>
+                    <h3 class="card-title">Tezkor Qidiruv</h3>
+                    <p class="card-desc">Wikipedia API orqali dunyodagi barcha ma'lumotlarga bir zumda ega bo'ling.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon"><i class="bi bi-shield-check"></i></div>
+                    <h3 class="card-title">Xavfsizlik</h3>
+                    <p class="card-desc">Sizning ma'lumotlaringiz va qidiruvlaringiz to'liq himoyalangan va xavfsiz saqlanadi.</p>
+                </div>
+            {% endif %}
+        </div>
+        
+        <footer>
+            <p>© 2025 Marufzoda AI - Kelajak sari qadam</p>
+        </footer>
+    </div>
+</body>
+</html>
